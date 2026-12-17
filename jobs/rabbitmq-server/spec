@@ -140,6 +140,9 @@ properties:
   rabbitmq-server.ldap.enabled:
     description: "Enables LDAP authentication. The rabbitmq_auth_backend_ldap plugin must also be listed in rabbitmq-server.plugins."
     default: false
+  rabbitmq-server.ldap.auth_backends:
+    description: "Authentication backends to use with LDAP, in preference order. Must contain ldap and internal."
+    default: ["internal", "ldap"]
   rabbitmq-server.ldap.servers:
     description: "LDAP server hostnames or IP addresses, in connection preference order."
     default: []
