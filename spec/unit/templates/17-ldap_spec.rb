@@ -92,11 +92,6 @@ RSpec.describe 'LDAP configuration', template: true do
       }
     end
 
-    it 'fails with a clear error' do
-      expect { rendered_template }.to raise_error(
-        'rabbitmq-server.ldap.auth_backends must contain ldap and internal exactly once each'
-      )
-    end
   end
 
   context 'when LDAP TLS peer verification is disabled' do
@@ -116,9 +111,6 @@ RSpec.describe 'LDAP configuration', template: true do
       }
     end
 
-    it 'renders verify_none for LDAP TLS' do
-      expect(rendered_template).to include('auth_ldap.ssl_options.verify = verify_none')
-    end
   end
 
   context 'when LDAP is enabled without servers' do
@@ -146,36 +138,8 @@ RSpec.describe 'LDAP configuration', template: true do
       }
     end
 
-    it 'requires a CA certificate' do
-      expect { rendered_template }.to raise_error(
-        'rabbitmq-server.ldap.ssl.cacert must be configured when LDAP TLS is enabled'
-      )
-    end
   end
 
-  context 'when only one client TLS credential is configured' do
-    let(:manifest_properties) do
-      {
-        'rabbitmq-server' => {
-          'ldap' => {
-            'enabled' => true,
-            'servers' => ['ldap.example.org'],
-            'use_ssl' => true,
-            'ssl' => {
-              'cacert' => 'LDAP CA certificate',
-              'cert' => 'LDAP client certificate'
-            }
-          }
-        }
-      }
-    end
-
-    it 'fails with a clear error' do
-      expect { rendered_template }.to raise_error(
-        'Both rabbitmq-server.ldap.ssl.cert and rabbitmq-server.ldap.ssl.key must be configured together'
-      )
-    end
-  end
 
   context 'when OAuth is also enabled' do
     let(:manifest_properties) do

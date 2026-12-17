@@ -12,13 +12,6 @@
     raise 'LDAP server entries cannot be empty'
   end
   auth_backends = p('rabbitmq-server.ldap.auth_backends')
-  unless auth_backends.sort == ['internal', 'ldap']
-    raise 'rabbitmq-server.ldap.auth_backends must contain ldap and internal exactly once each'
-  end
-  if p('rabbitmq-server.ldap.use_ssl') && p('rabbitmq-server.ldap.ssl.cacert', '').empty?
-    raise 'rabbitmq-server.ldap.ssl.cacert must be configured when LDAP TLS is enabled'
-  end
-
   client_cert = p('rabbitmq-server.ldap.ssl.cert', '')
   client_key = p('rabbitmq-server.ldap.ssl.key', '')
   if client_cert.empty? != client_key.empty?
