@@ -137,6 +137,7 @@ properties:
   rabbitmq-server.oauth.uaa_location:
     description: "Deprecated. Do not use this property. Use rabbitmq-server.oauth.provider_url instead."
 
+
   rabbitmq-server.ldap.enabled:
     description: "Enables LDAP authentication. The rabbitmq_auth_backend_ldap plugin must also be listed in rabbitmq-server.plugins."
     default: false
